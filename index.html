@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Business Review 2025 | Kritika — Signzy Presales Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="brand-text">
+          <h1>Business Review 2025 | Kritika</h1>
+          <div class="subtitle">Signzy Presales — CBO Review</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="filters">
+      <div class="filter-group"><label>Quarter</label><select><option selected>AMJ (Apr–Jun)</option></select></div>
+      <div class="filter-group"><label>Year</label><input type="number" value="2025" disabled/></div>
+      <div class="filter-group grow"><label>Summary</label><textarea id="summaryBox" readonly></textarea></div>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi-card"><div class="kpi-label">Total Deals</div><div class="kpi-value" id="kpiTotalDeals">—</div><div class="kpi-foot">All stages</div></div>
+      <div class="kpi-card"><div class="kpi-label">Hot Opportunities</div><div class="kpi-value" id="kpiHot">—</div><div class="kpi-foot">Deal Stage: Hot</div></div>
+      <div class="kpi-card"><div class="kpi-label">Dropped</div><div class="kpi-value" id="kpiDropped">—</div><div class="kpi-foot">Closed Lost</div></div>
+      <div class="kpi-card"><div class="kpi-label">Demos Done</div><div class="kpi-value" id="kpiDemos">—</div><div class="kpi-foot">Completed</div></div>
+      <div class="kpi-card"><div class="kpi-label">Total Deliverables</div><div class="kpi-value" id="kpiDeliverables">—</div><div class="kpi-foot">Docs / decks / proposals</div></div>
+    </section>
+
+    <section class="charts three-col">
+      <div class="card">
+        <div class="card-head"><h3>Deals by Stage</h3></div>
+        <div class="donut-wrap">
+          <canvas id="dealsDonut" width="420" height="260" aria-label="Deals by Stage"></canvas>
+          <ul class="legend">
+            <li><span class="swatch" style="--c:#6a5acd"></span> Closed</li>
+            <li><span class="swatch" style="--c:#a3bffa"></span> Open</li>
+            <li><span class="swatch" style="--c:#eae7ff"></span> Dropped</li>
+          </ul>
+        </div>
+        
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Meetings by Week</h3></div>
+        <div class="avg-box"><span class="avg-big" id="meetingsAvg">—</span><span class="avg-sub">per week</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Sector Mix</h3></div>
+        <div class="donut-wrap">
+          <canvas id="sectorDonut" width="420" height="260" aria-label="Sector Mix"></canvas>
+          <ul class="legend">
+            <li><span class="swatch" style="--c:#6a5acd"></span> NBFC</li>
+            <li><span class="swatch" style="--c:#a3bffa"></span> Bank</li>
+            <li><span class="swatch" style="--c:#eae7ff"></span> Fintech</li>
+            <li><span class="swatch" style="--c:#9aa6ff"></span> AMC</li>
+            <li><span class="swatch" style="--c:#c3d2ff"></span> Others</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3>Core Deliverables & Sales Enablement</h3></div>
+        <ul id="deliverablesList" class="list"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>🤖 AI Related Tasks — AMJ 2025</h3></div>
+        <div class="ai-tabs">
+          <button class="pill active" data-aitab="overview">Overview</button>
+          <button class="pill" data-aitab="utilization">Tool Utilization</button>
+          <button class="pill" data-aitab="purpose">Purpose</button>
+          <button class="pill" data-aitab="impact">Strategic Impact</button>
+          <button class="pill" data-aitab="visuals">Visual Breakdown</button>
+        </div>
+
+        <div class="ai-panel" id="ai-overview">
+          <h4>Overview</h4>
+          <div class="ai-metrics">
+            <div class="mini-kpi"><div class="label">Total AI-Driven Tasks</div><div class="value">11</div></div>
+            <div class="mini-kpi"><div class="label">Unique Tools Used</div><div class="value">5</div></div>
+            <div class="mini-kpi"><div class="label">Deals Supported</div><div class="value">7</div></div>
+          </div>
+        </div>
+
+        <div class="ai-panel hidden" id="ai-utilization">
+          <h4>Tool Utilization</h4>
+          <ul class="bullets">
+            <li><b>ChatGPT:</b> 11 times → drafting RFPs, solution docs, flow diagrams, brainstorming</li>
+            <li><b>Gamma:</b> 9 times → presentations & deck creation</li>
+            <li><b>Gemini:</b> 5 times → summarization, content support</li>
+            <li><b>Sora:</b> 3 times → video explainers & product prototyping</li>
+            <li><b>Others (Canva, DrawIO):</b> used selectively for design, diagrams, workflows</li>
+          </ul>
+        </div>
+
+        <div class="ai-panel hidden" id="ai-purpose">
+          <h4>Purpose of AI Usage</h4>
+          <ul class="bullets">
+            <li><b>Content & Document Automation</b> → emails, RFPs, solution docs</li>
+            <li><b>Presentation & Deck Creation</b> → client decks, product overviews</li>
+            <li><b>Flow & Diagram Generation</b> → workflows, JSON payloads, architectures</li>
+            <li><b>Design & Visual Ideation</b> → mockups, explainer videos, prototypes</li>
+            <li><b>Collaboration Support</b> → Gamma & DrawIO for brainstorming/visualization</li>
+          </ul>
+        </div>
+
+        <div class="ai-panel hidden" id="ai-impact">
+          <h4>Strategic Impact</h4>
+          <ul class="bullets">
+            <li><b>Efficiency Gains:</b> faster RFPs & solutions with less manual effort</li>
+            <li><b>Quality Boost:</b> improved storytelling & visuals for client pitches</li>
+            <li><b>Innovation Edge:</b> use of generative video/design AI (Sora, Canva)</li>
+            <li><b>Scalability:</b> applied across 7 strategic opportunities, embedding AI in presales workflow</li>
+          </ul>
+          <div class="callout success">✅ AI was a critical enabler in AMJ 2025 — powering content automation, visual storytelling, and client deliverables across 7 strategic opportunities.</div>
+        </div>
+
+        <div class="ai-panel hidden" id="ai-visuals">
+          <h4>Visual Breakdown</h4>
+          <div class="ai-images">
+            <div><img src="ai_tool_usage_chart.png" alt="AI Tool Usage Frequency"><div class="cap">AI Tool Usage Frequency</div></div>
+            <div><img src="ai_deals_supported_chart.png" alt="Deals Supported with AI"><div class="cap">Deals Supported with AI</div></div>
+            <div><img src="ai_purpose_chart.png" alt="Purpose of AI Utilization"><div class="cap">Purpose of AI Utilization</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Theme: Light lavender & sky blue · Local-first</div>
+      <div>© 2025 Signzy (demo dashboard)</div>
+    </footer>
+  </div>
+
+  <script>
+    window.__DATA__ = {
+      summary: "AMJ 2025 was a strong quarter marked by deep client engagement, a significantly strengthened sales pipeline, impactful demos across strategic accounts, and extensive use of AI tools to enhance productivity, accelerate deliverables, and drive solution excellence.",
+      kpis: { totalDeals: 21, hot: 18, dropped: 2, demos: 30, deliverables: 45 },
+      dealsByStage: { labels: ["Closed","Open","Dropped"], values: [22,11,2] },
+      meetingsAvg: 7,
+      sectorMix: { labels: ["NBFC","Bank","Fintech","AMC","Others"], values: [10,4,2,2,5] },
+      deliverables: [
+        "End-to-end Product wise specific decks and demos sheet for references",
+        "Underwriting deck creation using AI tools for highlighting signzy's USPs for Utkarsh small finance bank",
+        "Discussion around PayU<>Signzy solutions and creating solution deck",
+        "Aadhaar masking Solution & RFP for BLS E-service",
+        "Understanding and sync up for usecase discussion",
+        "Created an end to end enterprise grade proposal for AU SFB about signzy",
+        "A summary for end to end enterprise grade proposal for AU SFB",
+        "Created an end to end Deck of signzy for AU SFB & Full stack grade proposal",
+        "ID extraction RFP for Aavaas",
+        "End-to-end UseCase wise specific decks and demos sheet for references",
+        "Fino Payments bank usecase for business onboarding and lending & Payments solution"
+      ]
+    };
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
